@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <i class="fas fa-graduation-cap"></i>
+      <span>EduTrack</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-section="dashboard">
+      <i class="fas fa-chart-pie"></i><span>Dashboard</span>
+    </a>
+    <a href="#" class="nav-item" data-section="students">
+      <i class="fas fa-users"></i><span>Students</span>
+    </a>
+    <a href="#" class="nav-item" data-section="attendance">
+      <i class="fas fa-calendar-check"></i><span>Attendance</span>
+    </a>
+    <a href="#" class="nav-item" data-section="marks">
+      <i class="fas fa-star"></i><span>Marks</span>
+    </a>
+  </nav>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+      <h2 class="page-title" id="pageTitle">Dashboard</h2>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="globalSearch" placeholder="Search students..." />
+      </div>
+      <div class="avatar">AK</div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="section active" id="dashboard">
+      <div class="stats-grid">
+        <div class="stat-card" style="--accent:#6366f1">
+          <div class="stat-icon"><i class="fas fa-users"></i></div>
+          <div class="stat-info">
+            <span class="stat-num" id="totalStudents">0</span>
+            <span class="stat-label">Total Students</span>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#10b981">
+          <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+          <div class="stat-info">
+            <span class="stat-num" id="avgAttendance">0%</span>
+            <span class="stat-label">Avg Attendance</span>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#f59e0b">
+          <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+          <div class="stat-info">
+            <span class="stat-num" id="avgMarks">0</span>
+            <span class="stat-label">Avg Marks</span>
+          </div>
+        </div>
+        <div class="stat-card" style="--accent:#ef4444">
+          <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="stat-info">
+            <span class="stat-num" id="lowAttendance">0</span>
+            <span class="stat-label">Low Attendance</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-bottom">
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Students</h3>
+          </div>
+          <div class="recent-list" id="recentList">
+            <p class="empty-msg">No students added yet.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Top Performers</h3></div>
+          <div class="top-list" id="topList">
+            <p class="empty-msg">No data yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDENTS ===== -->
+    <section class="section" id="students">
+      <div class="section-header">
+        <h3>All Students</h3>
+        <button class="btn btn-primary" id="openAddModal">
+          <i class="fas fa-plus"></i> Add Student
+        </button>
+      </div>
+
+      <div class="table-wrap card">
+        <table class="table" id="studentTable">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody">
+            <tr><td colspan="6" class="empty-msg">No students found.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== ATTENDANCE ===== -->
+    <section class="section" id="attendance">
+      <div class="section-header">
+        <h3>Attendance Management</h3>
+        <button class="btn btn-primary" id="openAttModal">
+          <i class="fas fa-plus"></i> Mark Attendance
+        </button>
+      </div>
+      <div class="table-wrap card">
+        <table class="table" id="attTable">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Name</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="attTableBody">
+            <tr><td colspan="5" class="empty-msg">No attendance records.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== MARKS ===== -->
+    <section class="section" id="marks">
+      <div class="section-header">
+        <h3>Marks Management</h3>
+        <button class="btn btn-primary" id="openMarksModal">
+          <i class="fas fa-plus"></i> Add Marks
+        </button>
+      </div>
+      <div class="table-wrap card">
+        <table class="table" id="marksTable">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Name</th>
+              <th>Subject</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="marksTableBody">
+            <tr><td colspan="6" class="empty-msg">No marks records.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Add/Edit Student Modal -->
+<div class="modal-overlay" id="studentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="studentModalTitle">Add Student</h3>
+      <button class="close-btn" data-close="studentModal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editIndex" value="-1"/>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Roll Number *</label>
+          <input type="text" id="rollNo" placeholder="e.g. 2023IT001" />
+        </div>
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="studentName" placeholder="e.g. Arjun Kumar" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Course *</label>
+          <input type="text" id="course" placeholder="e.g. B.Tech IT" />
+        </div>
+        <div class="form-group">
+          <label>Year</label>
+          <select id="year">
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="4th Year">4th Year</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="student@email.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="text" id="phone" placeholder="+91 XXXXXXXXXX" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close="studentModal">Cancel</button>
+      <button class="btn btn-primary" id="saveStudent">Save Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- Attendance Modal -->
+<div class="modal-overlay" id="attModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Mark Attendance</h3>
+      <button class="close-btn" data-close="attModal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student *</label>
+          <select id="attStudent"></select>
+        </div>
+        <div class="form-group">
+          <label>Date *</label>
+          <input type="date" id="attDate" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Status *</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="attStatus" value="Present" checked /> Present
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="attStatus" value="Absent" /> Absent
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="attStatus" value="Late" /> Late
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close="attModal">Cancel</button>
+      <button class="btn btn-primary" id="saveAtt">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Marks Modal -->
+<div class="modal-overlay" id="marksModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add Marks</h3>
+      <button class="close-btn" data-close="marksModal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student *</label>
+          <select id="marksStudent"></select>
+        </div>
+        <div class="form-group">
+          <label>Subject *</label>
+          <input type="text" id="subject" placeholder="e.g. Mathematics" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Marks Obtained *</label>
+          <input type="number" id="marksObtained" placeholder="0-100" min="0" max="100" />
+        </div>
+        <div class="form-group">
+          <label>Total Marks</label>
+          <input type="number" id="totalMarks" placeholder="100" value="100" min="1" />
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close="marksModal">Cancel</button>
+      <button class="btn btn-primary" id="saveMarks">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Delete Confirm -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h3>Confirm Delete</h3>
+      <button class="close-btn" data-close="confirmModal"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <p id="confirmMsg">Are you sure you want to delete this record?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" data-close="confirmModal">Cancel</button>
+      <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<style>style.css</style>
+</body>
+</html>
